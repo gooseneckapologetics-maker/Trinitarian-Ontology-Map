@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>22-Node Trinitarian Ontology Escape-Route Explorer</title>
+<title>22-Node Trinitarian Ontology Escape-Route Visual Explorer</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -14,7 +14,7 @@
     --muted: #94a3b8;
     --accent: #38bdf8;
     --entry: #1d4ed8;
-    --branch: #475569;
+    --branch: #334155;
     --terminal: #991b1b;
     --terminal-border: #f87171;
     --plain-bg: #172554;
@@ -35,24 +35,24 @@
   header {
     background: #020617;
     border-bottom: 1px solid var(--border);
-    padding: 1rem 1.5rem;
+    padding: 0.9rem 1.5rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
-  header h1 { font-size: 1.2rem; color: var(--accent); }
-  header p { font-size: 0.85rem; color: var(--muted); }
-  .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  header h1 { font-size: 1.15rem; color: var(--accent); }
+  header p { font-size: 0.82rem; color: var(--muted); }
+  .controls { display: flex; gap: 0.45rem; flex-wrap: wrap; }
   button {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 0.45rem 0.85rem;
+    padding: 0.4rem 0.75rem;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     transition: all 0.15s;
   }
   button:hover { background: var(--surface-hover); border-color: var(--accent); }
@@ -60,50 +60,85 @@
 
   .layout {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 270px 1fr;
     flex: 1;
   }
-  @media (max-width: 850px) {
+  @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
-    aside { max-height: 260px; border-right: none; border-bottom: 1px solid var(--border); }
+    aside { max-height: 220px; border-right: none; border-bottom: 1px solid var(--border); }
   }
   aside {
     background: #0b1120;
     border-right: 1px solid var(--border);
-    padding: 1rem;
+    padding: 0.9rem;
     overflow-y: auto;
   }
-  aside h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.75rem; }
-  .node-list { display: flex; flex-direction: column; gap: 0.35rem; }
+  aside h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.65rem; }
+  .node-list { display: flex; flex-direction: column; gap: 0.3rem; }
   .node-btn {
     text-align: left;
-    padding: 0.5rem 0.65rem;
-    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
   .node-btn.current { border-color: var(--accent); background: #1e293b; box-shadow: inset 3px 0 0 var(--accent); }
   .badge {
-    font-size: 0.68rem;
-    padding: 0.15rem 0.45rem;
+    font-size: 0.65rem;
+    padding: 0.12rem 0.4rem;
     border-radius: 4px;
     font-weight: 700;
     text-transform: uppercase;
     white-space: nowrap;
   }
   .badge-entry { background: var(--entry); color: #dbeafe; }
-  .badge-branch { background: var(--branch); color: #e2e8f0; }
+  .badge-branch { background: #475569; color: #e2e8f0; }
   .badge-terminal { background: var(--terminal); color: #fecaca; }
 
-  main { padding: 1.5rem; max-width: 920px; width: 100%; margin: 0 auto; }
+  main { padding: 1.25rem; max-width: 1050px; width: 100%; margin: 0 auto; }
+
+  .graph-panel {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin-bottom: 1.15rem;
+    overflow-x: auto;
+  }
+  .graph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .legend { display: flex; gap: 0.85rem; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  svg#mapSvg {
+    width: 100%;
+    min-width: 820px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .svg-node { cursor: pointer; }
+  .svg-node:hover rect { stroke: #38bdf8; stroke-width: 2.5px; }
+  .svg-edge { fill: none; stroke: #334155; stroke-width: 1.5; }
+  .svg-edge.active-edge { stroke: #38bdf8; stroke-width: 3; }
+
   .breadcrumbs {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 0.9rem;
     border-radius: 8px;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.15rem;
     font-size: 0.82rem;
     display: flex;
     flex-wrap: wrap;
@@ -115,52 +150,52 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 1.5rem;
+    padding: 1.4rem;
   }
   .card.terminal-card { border-color: var(--terminal-border); }
-  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-  .card-header h2 { font-size: 1.35rem; }
-  .proponents { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; font-style: italic; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+  .card-header h2 { font-size: 1.3rem; }
+  .proponents { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.9rem; font-style: italic; }
 
   .meta-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--border);
   }
   .chip {
     background: #0f172a;
     border: 1px solid var(--border);
-    padding: 0.25rem 0.6rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     cursor: pointer;
   }
   .chip:hover { border-color: var(--accent); color: var(--accent); }
   .chip.defeater { background: var(--defeater-bg); border-color: var(--defeater-border); color: #fecdd3; }
   .chip.defeater:hover { background: #881337; }
 
-  .section-box { margin-bottom: 1.25rem; }
-  .section-box h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.4rem; }
+  .section-box { margin-bottom: 1.15rem; }
+  .section-box h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.35rem; }
   .audit-box h3 { color: #fda4af; }
 
   .plain-box {
     background: var(--plain-bg);
     border-left: 4px solid var(--plain-border);
-    padding: 1rem 1.15rem;
+    padding: 0.95rem 1.1rem;
     border-radius: 6px;
-    margin-bottom: 1.25rem;
-    font-size: 0.94rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.92rem;
   }
-  .plain-box strong { color: #93c5fd; display: block; margin-bottom: 0.25rem; }
+  .plain-box strong { color: #93c5fd; display: block; margin-bottom: 0.2rem; }
 
-  .options-grid { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem; }
+  .options-grid { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.85rem; }
   .option-btn {
     background: #0f172a;
     border: 1px solid var(--border);
-    padding: 0.9rem 1rem;
+    padding: 0.85rem 1rem;
     border-radius: 8px;
     text-align: left;
     display: flex;
@@ -169,7 +204,7 @@
     gap: 1rem;
   }
   .option-btn:hover { border-color: var(--accent); background: #172033; }
-  .option-target { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 0.85rem; }
+  .option-target { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 0.84rem; }
 
   .modal-backdrop {
     display: none;
@@ -207,25 +242,39 @@
 
 <header>
   <div>
-    <h1>22-Node Trinitarian Ontology Escape-Route Map</h1>
-    <p>Interactive Inter-Referenced Dialectic &amp; Logical Defeater Explorer</p>
+    <h1>22-Node Trinitarian Ontology Escape-Route Visual Explorer</h1>
+    <p>Click any node on the visual map or choose a defense below to trace defeaters</p>
   </div>
   <div class="controls">
-    <button id="modeBoth" class="active" onclick="setMode('both')">Dual View (Both)</button>
+    <button id="toggleGraph" class="active" onclick="toggleGraph()">🗺️ Visual Map: ON</button>
+    <button id="modeBoth" class="active" onclick="setMode('both')">Dual View</button>
     <button id="modeSteelman" onclick="setMode('steelman')">Trinitarian Steelman</button>
-    <button id="modeAudit" onclick="setMode('audit')">Unitarian / Logical Audit</button>
+    <button id="modeAudit" onclick="setMode('audit')">Logical Audit</button>
     <button id="togglePlain" class="active" onclick="togglePlain()">💡 Plain-English: ON</button>
-    <button onclick="resetPath()">↺ Reset to Node 1</button>
+    <button onclick="resetPath()">↺ Reset</button>
   </div>
 </header>
 
 <div class="layout">
   <aside>
-    <h2>22-Node Map Directory</h2>
+    <h2>22-Node Directory</h2>
     <div class="node-list" id="nodeList"></div>
   </aside>
 
   <main>
+    <div class="graph-panel" id="graphPanel">
+      <div class="graph-header">
+        <strong>Interactive Visual Decision Map (Click any box to inspect)</strong>
+        <div class="legend">
+          <span><i class="dot" style="background:#1d4ed8"></i> Entry</span>
+          <span><i class="dot" style="background:#334155"></i> Branch Trap</span>
+          <span><i class="dot" style="background:#991b1b"></i> Terminal Collapse</span>
+          <span><i class="dot" style="background:#38bdf8"></i> Active / Path</span>
+        </div>
+      </div>
+      <svg id="mapSvg" viewBox="0 0 960 420"></svg>
+    </div>
+
     <div class="breadcrumbs" id="breadcrumbs"></div>
     <div id="nodeView"></div>
   </main>
@@ -251,25 +300,6 @@ const DEFEATERS = {
     text: "If Jesus (j) and the Father (f) are numerically identical to the single God (g), they must share every property without exception. Because the Father possesses unbegotten aseity (a se) and the Son possesses begotten derivation (ab alio), Leibniz's Law forbids them from being the same identical entity."
   },
   lnc: {
-    title: "Law of Non-Contradiction & Principle of Explosion",
+    title: "Law of Non-Contradiction & Deductive Triviality",
     category: "Aristotelian & Classical Deductive Logic",
-    formal: "¬(P ∧ ¬P)   |   Explosion: (P ∧ ¬P) ⊢ Q",
-    text: "No entity can simultaneously possess a property (unbegottenness / omniscience) and its negation (begottenness / ignorance) in the same respect. In classical logic, permitting even one true contradiction entails every proposition whatsoever (Ex Contradictione Quodlibet), destroying rational gatekeeping."
-  },
-  transitivity: {
-    title: "Transitivity of In Re (Real) Identity",
-    category: "Thomistic Simplicity Refutation (Proof 2)",
-    formal: "(P =_re E ∧ F =_re E) → (P =_re F)  ⊥  (P ≠_re F)",
-    text: "Under Divine Simplicity, Paternity (P) and Filiation (F) are both identical in mind-independent reality (in re) to the single Divine Essence (E). By Euclidean/Leibnizian transitivity, P must be identical to F—erasing any real distinction between Father and Son."
-  },
-  equivocation: {
-    title: "Fallacy of Equivocation & Four Terms",
-    category: "Formal & Informal Semantic Fallacy",
-    formal: "Premises: G(f) ∧ G(j) [Qualitative] → Conclusion: ∃!x G(x) [Count Noun]",
-    text: "Using 'God' in the premises as a qualitative adjective ('possessing divine nature') while shifting its meaning in the conclusion to a singular count-noun ('one concrete personal God'). Kept univocal as a personal agent, 1 + 1 + 1 = 3 Gods."
-  },
-  actiones: {
-    title: "Actiones Sunt Suppositorum (Person-Level Agency)",
-    category: "Christological & Mereological Proof 3",
-    formal: "∀x ∀N ([H(x, N) ∧ Ignorant(N)] → Ignorant(x))",
-
+    formal: "¬(P ∧ ¬P)   |   Ex Contradictione Quodlibet: (P ∧ ¬P) ⊢ Q",
