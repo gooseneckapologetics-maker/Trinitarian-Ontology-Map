@@ -128,10 +128,6 @@
     display: block;
     user-select: none;
   }
-  .svg-node { cursor: pointer; }
-  .svg-node:hover rect { stroke: #38bdf8; stroke-width: 2.5px; }
-  .svg-edge { fill: none; stroke: #334155; stroke-width: 1.5; }
-  .svg-edge.active-edge { stroke: #38bdf8; stroke-width: 3; }
 
   .breadcrumbs {
     background: var(--surface);
@@ -246,12 +242,12 @@
     <p>Click any node on the visual map or choose a defense below to trace defeaters</p>
   </div>
   <div class="controls">
-    <button id="toggleGraph" class="active" onclick="toggleGraph()">🗺️ Visual Map: ON</button>
+    <button id="toggleGraph" class="active" onclick="toggleGraph()">Visual Map: ON</button>
     <button id="modeBoth" class="active" onclick="setMode('both')">Dual View</button>
     <button id="modeSteelman" onclick="setMode('steelman')">Trinitarian Steelman</button>
     <button id="modeAudit" onclick="setMode('audit')">Logical Audit</button>
-    <button id="togglePlain" class="active" onclick="togglePlain()">💡 Plain-English: ON</button>
-    <button onclick="resetPath()">↺ Reset</button>
+    <button id="togglePlain" class="active" onclick="togglePlain()">Plain-English: ON</button>
+    <button onclick="resetPath()">Reset</button>
   </div>
 </header>
 
@@ -296,7 +292,7 @@ const DEFEATERS = {
   leibniz: {
     title: "Unrestricted Leibniz's Law (Indiscernibility of Identicals)",
     category: "Core Axiom of Classical Identity",
-    formal: "∀x ∀y (x = y ↔ ∀Φ [Φ(x) ↔ Φ(y)])",
+    formal: "∀x ∀y (x = y ↔ ∀Φ (Φ(x) ↔ Φ(y)))",
     text: "If Jesus (j) and the Father (f) are numerically identical to the single God (g), they must share every property without exception. Because the Father possesses unbegotten aseity (a se) and the Son possesses begotten derivation (ab alio), Leibniz's Law forbids them from being the same identical entity."
   },
   lnc: {
